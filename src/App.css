@@ -1,38 +1,105 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* 全局或表單容器置中 (選填，若想讓表單在畫面中間可以加上外層樣式) */
+body {
+  background-color: #f4f7f6;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* 表單卡片主體 */
+.formik-form {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 360px; /* 微調寬度讓視覺更舒適 */
+  box-sizing: border-box;
+}
+
+/* 欄位群組區塊 */
+.form-group {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+/* 標籤與圖示組合 */
+.label-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  color: #4a5568;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 圖示的額外樣式微調 */
+.label-wrapper svg {
+  font-size: 16px;
+  color: #a0aec0;
+}
+
+/* 輸入框基本樣式 */
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #2d3748;
+  background-color: #fff;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+/* 輸入框 Focus 狀態（點擊時發光） */
+.form-input:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+}
+
+/* 當輸入框有錯誤時的樣式 */
+.form-input.error-border {
+  border-color: #e53e3e;
+}
+
+.form-input.error-border:focus {
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.15);
+}
+
+/* 錯誤訊息文字 */
+.error-message {
+  color: #e53e3e;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* 提交按鈕 */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #3182ce;
   color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  margin-top: 10px;
 }
 
-.App-link {
-  color: #61dafb;
+/* 按鈕 Hover 與 Active 效果 */
+.submit-btn:hover {
+  background-color: #2b6cb0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.submit-btn:active {
+  transform: scale(0.98);
 }
